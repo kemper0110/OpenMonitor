@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My App</title>
+    <link href="{{ tw_css }}" rel="stylesheet">
+    <script>window.parameters = {{ parameters_json|safe }};</script>
+    <script type="module" src="{{ main_js }}"></script>
+</head>
+<body class="h-full">
+<div class="max-w-4xl mx-auto space-y-8">
+    {% include "nav.html" %}
+    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+<!--    <canvas id="chart-0" width="800" height="800"></canvas>-->
+    <section id="parameters-section" class="flex flex-col gap-y-16">
+        {% for param in parameters %}
+        <div data-param-id="{{ param.id }}">
+            <h3>{{ param.name }}</h3>
+            <p>
+                {{ param.mode }}
+                {% if param.mode == "poll" %}
+                {{ param.endpoint }} {{ param.interval_ms }}ms
+                {% endif %}
+            </p>
+            <canvas id="chart-{{ param.id }}" width="800" height="800"></canvas>
+            <div class="controls">
+                <select id="range-select-{{ param.id }}" onchange="handleRangeSelectChange.call(this, {{param.id}})" class="px-3 py-1 border border-gray-300 rounded bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <option value="600" selected>Last 10 minutes</option>
+                    <option value="3600">Last hour</option>
+                    <option value="86400">Last 24h</option>
+                    <option value="custom">Custom range</option>
+                </select>
+                  <input id="range-input-{{ param.id }}" type="number" min="1" max="86400" value="86400"
+                      onchange="handleRangeInputChange.call(this, {{param.id}})"
+                      class="px-3 py-1 border border-gray-300 rounded bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-300 ml-2 w-28"
+                  />
+                <button type="button" onclick="exportChartPNG({{param.id}})" class="px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 ml-2">Export PNG</button>
+                <button type="button" onclick="exportChartCSV({{param.id}})" class="px-3 py-1 rounded bg-green-600 text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-300 ml-2">Export CSV</button>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+</body>
+</html>
