@@ -1,4 +1,6 @@
-  -- Parameters Configuration
+PRAGMA foreign_keys = ON;
+
+-- Parameters Configuration
   CREATE TABLE parameters (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL CHECK(length(name) <= 50),

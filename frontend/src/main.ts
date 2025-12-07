@@ -69,6 +69,12 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     const socket = io('/', {
         path: '/ws/data',
+        // enable reconnection with exponential backoff
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000, // initial delay 1s
+        reconnectionDelayMax: 30000, // max delay 30s
+        randomizationFactor: 0.5, // add some jitter
     });
 
     socket.on('connect', () => {
@@ -198,8 +204,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         if (param && param.json_config) {
             // Use the order from param.json_config keys and labels
             const keys = Object.keys(param.json_config)
-            const headerLabels = keys.map(k => param.json_config![k])
-            const header = ['timestamp', ...headerLabels]
+            const header = ['timestamp', ...keys]
             rows.push(header.join(','))
 
             // Build a map key -> dataset for quick lookup

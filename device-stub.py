@@ -43,8 +43,11 @@ async def lifespan(app: FastAPI):
     global _pushing_active
     _pushing_active = True
     _pushing_tasks = [
-        asyncio.create_task(http_push_raw_routine("http://127.0.0.1:8000/api/incoming?param_id=12")),
-        asyncio.create_task(http_push_json_routine("http://127.0.0.1:8000/api/incoming?param_id=15"))
+        asyncio.create_task(http_push_raw_routine(
+            "http://127.0.0.1:8000/api/incoming?param_id=1"
+        )),
+        # asyncio.create_task(http_push_raw_routine("http://127.0.0.1:8000/api/incoming?param_id=12")),
+        # asyncio.create_task(http_push_json_routine("http://127.0.0.1:8000/api/incoming?param_id=15"))
     ]
     yield
     # Завершение фоновой задачи при остановке приложения

@@ -60,10 +60,10 @@ chart.js для графиков.
 - [ ] json-mode
 - [x] экспорт
 
-- websocket переподключение exponential backoff
-- валидация request type
-- *(Copied via button with toast notification on success)*
-- json_mode csv export!: timestamp,temp,humidity
+- [x] websocket переподключение exponential backoff
+- [x] валидация request type
+- [ ] *(Copied via button with toast notification on success)*
+- [x] json_mode csv export!: timestamp,temp,humidity
 - [x] export csv /api/export?param_id=1&start=2024-05-20T00:00:00&end=2024-05-20T23:59:59
 - [x] валидация url
 - [x] валидация json
@@ -84,3 +84,33 @@ TC05 | Delete parameter                  | Cascade-delete related data
 
 
 http://127.0.0.1:8000/api/export?param_id=12&start=2025-12-07T00:00:00&end=2025-12-07T23:59:59
+
+
+# План тестирования
+
+**Добавить poll параметр с JSON**
+
+Поллинг на даче	
+poll	
+GET	
+http://127.0.0.1:3000/temperature/json	
+home-temperature
+Домашняя температура
+outside-temperature
+Температура на улице
+
+**Добавить receive параметр**
+
+Температура
+Добавить его в device-stub.py
+uvicorn device-stub:app --host 127.0.0.1 --port 3000 --reload
+
+**Показ графиков**
+
+**Экспорт CSV и PNG**
+
+**Показ логов**
+
+**Удаление параметров**
+Бд очищается.
+Фоновая таска удаляется. 

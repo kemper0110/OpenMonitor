@@ -6,6 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
     hydrateJson()
 });
 
+window.copyEndpoint = copyEndpoint
+function copyEndpoint(endpoint: string) {
+    navigator.clipboard.writeText(endpoint).then(() => {
+        toastr.success('Endpoint copied!');
+    }).catch(() => {
+        prompt('Copy Endpoint:', endpoint);
+    });
+}
 
 window.submitCreateParameterForm = submitCreateParameterForm
 
