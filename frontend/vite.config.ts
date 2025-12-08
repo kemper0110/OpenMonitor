@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: 'src/main.ts',
         settings: 'src/settings.ts',
+        styles: 'src/style.css',
         // добавьте другие entrypoints при необходимости
       }
     },

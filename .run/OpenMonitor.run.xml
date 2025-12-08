@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="OpenMonitor" type="Python.FastAPI">
     <option name="additionalOptions" />
-    <option name="appName" value="socket_app" />
+    <option name="appName" value="app" />
     <option name="file" value="$PROJECT_DIR$/main.py" />
     <module name="OpenMonitor" />
     <option name="ENV_FILES" value="" />

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>My App</title>
-    <link href="{{ tw_css }}" rel="stylesheet">
-    <script type="module" src="{{ settings_js }}"></script>
+    <link href="{{ get_asset_path('src/style.css') }}" rel="stylesheet">
+    <script type="module" src="{{ get_asset_path('src/settings.ts') }}"></script>
 </head>
 <body class="h-full">
 <div class="max-w-4xl mx-auto space-y-8">

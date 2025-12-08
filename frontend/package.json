@@ -1,6 +1,5 @@
 {
   "name": "frontend",
-  "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -9,11 +8,12 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "description": "",
   "devDependencies": {
     "@tailwindcss/vite": "4.1.17",
     "@types/toastr": "2.1.43",
+    "license-checker": "25.0.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
     "vite": "6.4.1"

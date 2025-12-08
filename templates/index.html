@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>My App</title>
-    <link href="{{ tw_css }}" rel="stylesheet">
+    <link href="{{ get_asset_path('src/style.css') }}" rel="stylesheet">
     <script>window.parameters = {{ parameters_json|safe }};</script>
-    <script type="module" src="{{ main_js }}"></script>
+    <script type="module" src="{{ get_asset_path('src/main.ts') }}"></script>
 </head>
 <body class="h-full">
 <div class="max-w-4xl mx-auto space-y-8">

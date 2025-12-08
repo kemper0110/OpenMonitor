@@ -131,7 +131,8 @@ async def lifespan(app: FastAPI):
 
 
 fastapi = FastAPI(lifespan=lifespan)
-templates = Jinja2Templates(directory="templates", env=Environment(auto_reload=True))
+templates = Jinja2Templates(directory="templates", env=(Environment(auto_reload=True, autoescape=True)))
+templates.env.globals["get_asset_path"] = get_asset_path
 fastapi.mount("/static", StaticFiles(directory="static"), name="static")
 
 sio = socketio.AsyncServer(async_mode='asgi')
@@ -148,8 +149,6 @@ def dashboard(request: Request):
             "parameters_json": json.dumps([p.model_dump() for p in params], indent=2, default=str, ensure_ascii=False, sort_keys=False),
             "parameters": params,
             "request": request,
-            "tw_css": get_asset_path("src/style.css"),
-            "main_js": get_asset_path("src/main.ts"),
         }
     )
 
@@ -171,8 +170,6 @@ def settings(request: Request):
         {
             "parameters": params_objs,
             "request": request,
-            "tw_css": get_asset_path("src/style.css"),
-            "settings_js": get_asset_path("src/settings.ts"),
         }
     )
 
