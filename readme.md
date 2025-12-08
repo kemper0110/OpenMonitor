@@ -154,8 +154,10 @@ Rest или Websocket могут лагнуть, и на графике буде
 
 Вроде всё ок. 
 
+```
 npx license-checker --production --summary
 └─ MIT: 19
+```
 
 # Прогон bandit
 
